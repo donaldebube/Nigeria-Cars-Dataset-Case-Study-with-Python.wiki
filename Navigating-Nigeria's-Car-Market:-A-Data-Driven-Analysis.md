@@ -56,4 +56,73 @@ The process phase of the Nigerian Cars Analysis involved cleaning and transformi
 
 ## Cleaning of Dataset:
 
-1. Change Column Names:
+1. **Change Column Names:**
+Here, I will write a code that will give the column names a generic naming structure.
+
+**First of all, get a list of all the columns**
+```Python
+naija_cars.info()
+```
+
+**Perform the action**
+```Python
+naija_cars = naija_cars.rename(columns=
+    {
+        'car_id':'Car ID',
+        'price':'Price',
+        'fuel type':'Fuel Type',
+        'gear type':'Gear Type',
+        'car':'Car'
+    }
+)
+
+naija_cars.info()
+```
+2. **Get a list of all null values in the dataset in each column**
+```Python
+naija_cars.isnull().sum()
+```
+
+**Next step is to take each column that have null values and handle them individually**
+
+**Fuel Type**
+```Python
+# Fill the empty column with 'Not Provided' of the column
+
+naija_cars['Fuel Type'].fillna("Not Provided", inplace = True)
+
+# Verify values 
+unique_fuel_type = naija_cars['Fuel Type'].unique()
+
+print(unique_fuel_type)
+```
+
+**Gear Type**
+```Python
+naija_cars.head(4)
+
+# Check for the null values
+
+gear_type_null_rows = naija_cars[naija_cars['Gear Type'].isna()]
+
+print(gear_type_null_rows)
+
+# Fill the empty column with 'Not Provided' of the column
+
+naija_cars['Gear Type'].fillna("Not Provided", inplace= True)
+
+# Verify that it has been cleaned
+# It has been cleaned.
+
+naija_cars['Gear Type'].isna().sum()
+
+# Verify if the the values in the column
+unique_gear_type = naija_cars['Gear Type'].unique()
+
+print(unique_gear_type)
+
+# Verify the number in value
+Counter(naija_cars['Gear Type'])
+
+
+```
