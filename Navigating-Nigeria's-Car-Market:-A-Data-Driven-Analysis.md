@@ -10,3 +10,50 @@ The purpose of the Nigeria Cars Analysis Report is to provide insights into the 
 
 The objective of the project is to analyze various aspects of the Nigerian car market, including the distribution of cars by body type, brand new vehicles, foreign used vehicles, Nigerian used vehicles, fuel types, most popular car makes and models, as well as the most expensive and least expensive cars.
 
+# Phase 1: Ask
+
+Here, we asked the following questions:
+* What is the distribution of car types across different cities in Nigeria?
+* What are the most popular car brands in Nigeria and how have their sales changed over time?
+* What are the most popular car models in Nigeria and how do they compare in terms of fuel efficiency and other important features?
+* What factors influence consumers' decision-making when buying cars in Nigeria?
+* Are there any demographic or geographic trends that impact car sales in Nigeria?
+* Are there any emerging trends or opportunities in the Nigerian car market that could be leveraged by manufacturers or sellers?
+* What recommendations can be made based on the analysis to improve business decisions related to the Nigerian car market?
+
+# Phase 2: Prepare
+
+In the Prepare phase of the Nigerian Cars Analysis, data was collected from the Kaggle online platform and then cleaned and transformed to be usable for analysis. This involved dealing with missing values, duplicates, and outliers, as well as merging and reshaping data to prepare it for analysis.
+
+## Guiding Question:
+1. **Where is the dataset located?**
+The dataset was gotten from the Kaggle platform.
+
+2. **How is the dataset arranged and organized?**
+The dataset used for this anlysis upon the uncleaned form, comes in a csv format with about 3723 rows and 20 columns.
+
+3. **Are there issues with bias or credibility in this data? Does your data ROCCC?**
+Yes, there might be an issue with this dataset due to the fact that it was not gotten directly from the Nigerian Database for car registration in the country.
+
+4. **How are you addressing licensing, privacy, security, and accessibility?**
+For the licensing, the dataset was made public directly by Kaggle Platform, which therefore means that it is open to the public to use for the analysis.
+
+5. **How did you verify the data’s integrity?**
+For this dataset, I ensured to check the dataset for accuracy, completeness, consistency, and trustworthiness of the data throughout its lifecycle and by doing this, it shows that the dataset has consistent columns, and each column has the essential type of data required.
+
+6. **Are there any problems with the data?**
+Personally, I would have preferred that the dataset had more insightful data that could be used to aid the analysis.
+
+# Phase 3: Process
+
+The process phase of the Nigerian Cars Analysis involved cleaning and transforming the data, exploring relationships between variables using data visualization tools, and performing statistical analysis to uncover insights and trends. This phase also involved creating new variables, grouping data, and selecting appropriate data models.
+
+**Tools used for this analysis are:**
+
+* Python
+* VsCode
+* Mirosoft Power BI
+
+## Cleaning of Dataset:
+
+1. Change Column Names:
