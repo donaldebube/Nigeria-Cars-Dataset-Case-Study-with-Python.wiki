@@ -868,3 +868,35 @@ naija_cars['Registered city'].value_counts()
 ```
 
 # Phase 5: Share (Complete Report)
+![Naija Car Analysis Report](https://github.com/donaldebube/Nigeria-Cars-Dataset-Case-Study-with-Python/blob/master/Nigerian%20Cars%20Analysis%20Report.jpg)
+
+**For the purpose of verification for the case study, kindly click on the link to go through the live project (dashboard) on the Power BI platform.**
+
+[Nigerian Cars Analysis Live Report](https://app.powerbi.com/view?r=eyJrIjoiNzk1MzdlNjctNjBjYS00ZGEzLWE1NDYtMmYwMGI5NmNlYzA0IiwidCI6ImRmODY3OWNkLWE4MGUtNDVkOC05OWFjLWM4M2VkN2ZmOTVhMCJ9&embedImagePlaceholder=true)
+
+# Phase 6: Act
+
+### Insights Gathered from Analysis
+* Toyota is the most popular car make in Nigeria, followed by Honda and Lexus.
+* The majority of cars in Nigeria use petrol as fuel.
+* The average price of cars in Nigeria is relatively low compared to other countries, with the most expensive cars being luxury brands such as Mercedes Benz, Rolls Royce and Bentley.
+* The number of cars on the road has been steadily increasing over the years, with Lagos having the highest number of registered cars.
+* SUVs and Sedans are the most common types of cars in Nigeria.
+* The Nigerian automotive industry has potential for growth and investment opportunities, especially in areas such as car manufacturing and assembly.
+
+### Recommendations
+**For Nigerians Looking to Sell Vehicles**
+
+* Focus on popular car makes and models in Nigeria, such as Toyota, Honda, and Lexus, as they have a high demand in the market.
+* Consider selling Nigerian used cars in good condition, as they are more affordable and appeal to the majority of the market.
+* Leverage the insights on the most popular body types and fuel types in Nigeria to help determine the types of cars to stock up on.
+
+**For Nigerians Looking to Purchase Vehicles**
+
+* Consider purchasing Nigerian used cars, as they are more affordable than brand new and foreign used cars.
+* Look for cars with fuel-efficient engines, such as those that run on petrol, hybrid or electric, to save on fuel costs.
+* Utilize insights on the most popular car makes and models to help narrow down options and make a more informed decision.
+
+
+
+
