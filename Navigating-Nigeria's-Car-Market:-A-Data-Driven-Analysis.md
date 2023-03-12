@@ -56,16 +56,18 @@ The process phase of the Nigerian Cars Analysis involved cleaning and transformi
 
 ## Cleaning of Dataset:
 
-1. **Change Column Names:**
+**Change Column Names:**
+
 Here, I will write a code that will give the column names a generic naming structure.
 
-**First of all, get a list of all the columns**
 ```Python
+# First of all, get a list of all the columns
 naija_cars.info()
 ```
 
-**Perform the action**
+
 ```Python
+# Perform the action
 naija_cars = naija_cars.rename(columns=
     {
         'car_id':'Car ID',
@@ -78,7 +80,8 @@ naija_cars = naija_cars.rename(columns=
 
 naija_cars.info()
 ```
-2. **Get a list of all null values in the dataset in each column**
+**Get a list of all null values in the dataset in each column**
+
 ```Python
 naija_cars.isnull().sum()
 ```
@@ -123,6 +126,120 @@ print(unique_gear_type)
 
 # Verify the number in value
 Counter(naija_cars['Gear Type'])
+
+```
+
+**Car Colour**
+``` Python
+# Verify that the items in the column are appropraite for this column
+# They are appropraite
+unique_car_colour = naija_cars['Colour'].unique()
+
+print(unique_car_colour)
+
+# Check for the null values
+naija_cars['Colour'].isna().sum()
+
+# Fill the empty column with 'Not Provided' of the column
+naija_cars['Colour'].fillna("Not Provided", inplace= True)
+
+# Verify that it has been cleaned
+# It has been cleaned.
+
+naija_cars['Colour'].isna().sum()
+
+
+unique_car_colour = naija_cars['Colour'].unique()
+
+print(unique_car_colour)
+```
+**Car Mileage**
+```Python
+# Check for the null values
+
+naija_cars.head(3)
+
+# Check for the null values
+
+naija_cars['Mileage'].isna().sum()
+
+# Fill the empty column with the mean of the column
+naija_cars['Mileage'].fillna(naija_cars['Mileage'].mean(), inplace= True)
+
+# Verify that it has been cleaned
+# It has been cleaned.
+
+naija_cars['Mileage'].isna().sum()
+
+```
+
+**Bought Condition of Cars**
+``` Python
+# Verify the number of bought condition values in the column
+unique_bought_condition = naija_cars['Bought Condition'].unique()
+
+print(unique_bought_condition)
+
+```
+**Selling Condition of Cars**
+``` Python
+# Verify the number of selling condition values in the column
+
+Counter(naija_cars['Selling Condition'])
+
+unique_selling_condition = naija_cars['Selling Condition'].unique()
+
+print(unique_selling_condition)
+```
+**Car Condition**
+```Python
+# Verify the number of condition values in the column
+naija_cars.notnull().sum()
+
+Counter(naija_cars['Condition'])
+
+unique_car_condition = naija_cars['Condition'].unique()
+
+print(unique_car_condition)
+
+```
+
+**Car Engine Size**
+
+```Python
+unique_engine_size = naija_cars['Engine Size'].unique()
+
+print(unique_engine_size)
+
+# Check if the colum is a numerical column or character column
+# It has numerical values
+
+naija_cars.head(5)
+
+# Verify the null values in the Engine Size column
+
+naija_cars['Engine Size'].isna().sum()
+
+# Replace the null values with interpolation method
+
+naija_cars['Engine Size'].interpolate(method='linear', inplace= True)
+
+# Verify that it has been cleaned
+# It has been cleaned.
+print(naija_cars.isna().sum())
+print(naija_cars['Engine Size'].isna().sum())
+
+unique_engine_size = naija_cars['Engine Size'].unique()
+
+print(unique_engine_size)
+
+Counter(naija_cars['Engine Size'])
+```
+**Car Type**
+```Python
+naija_cars['Car'].isna().sum()
+
+
 
 
 ```
