@@ -239,7 +239,414 @@ Counter(naija_cars['Engine Size'])
 ```Python
 naija_cars['Car'].isna().sum()
 
+# Verify if the number of null values is morethan the rows with values
+naija_cars['Car'].shape
+
+# Values of all the unique characters in the column
+unique_car_types = naija_cars['Car'].unique()
+print(unique_car_types)
+
+# Use the replace value method to clean this column
+
+naija_cars['Car'].fillna("Not Provided", inplace= True)
+
+# Verify if the column has been cleaned
+# Yes, it has been cleaned
+print(naija_cars.isna().sum())
+print(naija_cars['Car'].isna().sum())
+
+#Verify again if the null values have been removed
+unique_car_types = naija_cars['Car'].unique()
+print(unique_car_types)
+
+#Verify again if the null values have been removed
+print(naija_cars['Car'].isna().sum())
+
+# Inspecting the number of columns remaining and the null values present
+naija_cars.info()
+
+# Drop the following columns due to insufficient values that can affect the analysis
+
+# Check for the number of null values left in each column
+naija_cars.isna().sum()
+
+#Get list of all the columns
+naija_cars.columns
+
+#Drop the following columns due to inssuficient values that can affect the analysis
+naija_cars.drop(
+    columns=[
+        'Trim',
+        'Drivetrain',
+        'Seats',
+        'Number of Cylinders',
+        'Horse Power'
+    ], axis= 1, inplace=True
+)
+
+# Verify that the columns have been dropped.
+naija_cars.isna().sum()
+```
+
+**Registered City**
+```Python
+# Verify the number of vehicles registered in each city
+Counter(naija_cars['Registered city'])
+
+#Get the unique values of the registered city
+
+unique_registered_city = naija_cars['Registered city'].unique()
+
+print(unique_registered_city)
+
+naija_cars['Registered city'].fillna('Not Provided', inplace=True)
+
+Counter(naija_cars['Registered city'])
+
+## Drop values 0, SEME and FKJ-880HM in the Registered City column
+naija_cars = naija_cars[naija_cars['Registered city'] != 'SEME']
+naija_cars = naija_cars[naija_cars['Registered city'] != '0']
+naija_cars = naija_cars[naija_cars['Registered city'] != 'FKJ-880HM']
+
+#Verify if FKJ-880HM, SEME and 0 are present in the list
+Counter(naija_cars['Registered city'])
+
+#Replace null values
+
+naija_cars['Registered city'].isna().sum()
+
+naija_cars.fillna({'Registered city' : 'Not Provided'}, inplace= True)
+
+#Verify that null values have been replaced with "Not Provided"
+#They have been replaced
+
+naija_cars['Registered city'].isna().sum()
+
+# Get the unique values in the Registered City column
+
+unique_registered_city = naija_cars['Registered city'].unique()
+
+# Arrange values in ascending order
+
+unique_registered_city.sort()
+
+print(unique_registered_city)
+
+# This is to distinguish the different cities by uppercase, lowercase and mixedcase words.
+
+uppercase_registered_city = [word for word in unique_registered_city if word.isupper()]
+lowercase_registered_city = [word for word in unique_registered_city if word.islower()]
+mixedcase_registered_city = [word for word in unique_registered_city if not word.islower() and not word.isupper()]
+
+print(uppercase_registered_city)
+print(lowercase_registered_city)
+print(mixedcase_registered_city)
+
+#Replace the different city names with correct city names
+
+#For States
+naija_cars['Registered city'].replace(
+    {
+        'Abuja':'ABUJA',
+        'FCT': 'ABUJA',
+        'LAGOS STATE':'LAGOS',
+        'Lagos State':'LAGOS',
+        'Lagso':'LAGOS',
+        'lagos':'LAGOS',
+        'Lagos': 'LAGOS',
+        'ABEOKUTA' : 'OGUN',
+        'Ogun' : 'OGUN',
+        'AKURE':'ONDO',
+        'Akwa-Ibom':'AKWA IBOM',
+        'ASABA':'DELTA',
+        'Benue':'BENUE',
+        'BENUE STATE':'BENUE',
+        'Cross River':'CROSS RIVER',
+        'Delta':'DELTA',
+        'Delta state':'DELTA',
+        'Imo':'IMO',
+        'Kaduna':'KADUNA',
+        'Kano State':'KANO',
+        'Kwara':'KWARA',
+        'NASARRAWA':'NASARAWA',
+        'NASSARAWA':'NASARAWA',
+        'Nasarawa':'NASARAWA',
+        'Ogun':'OGUN',
+        'Ondo':'ONDO',
+        'OSUN STATE':'OSUN',
+        'Osun':'OSUN',
+        'Oyo':'OYO',
+        'Plateau':'PLATEAU',
+        'PLATEAU STATE':'PLATEAU',
+        'RIVERS STATE':'RIVERS',
+        'RIVER STATE':'RIVERS',
+        'Rivers':'RIVERS',
+        'Rivers state':'RIVERS',
+        'Sokoto':'SOKOTO',
+        'sokoto':'SOKOTO',
+        'yobe':'YOBE',
+        'BENIN': 'EDO',
+        'Ekiti':'EKITI',
+        'Katsina':'KATSINA'
+    },inplace= True
+)
+
+#Verify to check that they have been changed
+unique_registered_city = naija_cars['Registered city'].unique()
+
+print(unique_registered_city)
+
+#Verify to check that they have been changed
+Counter(naija_cars['Registered city'])
+
+#Verify
+unique_registered_city.shape
+
+print(unique_registered_city)
+
+unique_registered_city.sort()
+
+print(unique_registered_city)
+
+#Verify the number of columns and verify if there are any null values left
+naija_cars.info()
+```
+
+**Car Make**
+``` Python
+unique_car_make = naija_cars['Make'].unique()
+unique_car_make.sort()
+
+print(unique_car_make)
+
+# Verify the numbers each for the different makes
+
+Counter(naija_cars['Make'])
+
+# As suspected, they all have just one item each. 
+
+#Proceed to take them out of the list so that they will not affect the analysis
+
+naija_cars = naija_cars[naija_cars['Make'] != 'Seat']
+naija_cars = naija_cars[naija_cars['Make'] != 'Other']
+naija_cars = naija_cars[naija_cars['Make'] != 'Self Contained']
+naija_cars = naija_cars[naija_cars['Make'] != 'Swipe Key Cards']
+
+# Verify if they have been deleted
+
+# They have been deleted
+
+unique_car_make = naija_cars['Make'].unique()
+
+print(unique_car_make)
+```
+
+**Car Model**
+```Python
+# Check for Null values
+# No null value found in the array
+unique_car_model = naija_cars['Model'].unique()
+
+print(unique_car_model)
+
+unique_car_model.sort()
+
+print(unique_car_model)
+```
+
+# Phase 4: Analyse
+
+During the Analyze phase of the Nigerian Cars Analysis, exploratory data analysis techniques were used to gain insights into the data. Various statistical analyses were conducted to uncover patterns and relationships in the data. Additionally, data visualizations were created to communicate findings to stakeholders.
+
+**I could make the following inferences from the provided data.**
+
+* Price Distribution of Different Car Makes (Most Expensive Cars and Least Expensive Cars)
+* Fuel Type of Different Car Makes
+* Gear Types
+* Most Popular Car Brands
+* Least Popular Car Brands
+* Body Type Trends and Car Make
+* Car Condition
+* Registered Cities
+
+### Price Distribution of Different Car Makes
+
+Here, I would like to analyse the list of cars that are the most expensive and the least expensive with their makes and models.
+
+```Python
+#To get the columns for this particular insisght
+naija_cars[
+    {
+        'Make', 
+        'Model',
+        'Price',
+        'Year of manufacture'
+    }
+].head(10)
+
+for_price_variation = naija_cars[
+    {
+        'Make',
+        'Model',
+        'Price',
+        'Year of manufacture',
+        'Condition'
+        
+    }
+]
+```
+**Most Expensive Cars**
+``` Python
+max_for_price_variation = pd.DataFrame(for_price_variation)
+max_for_price_variation.sort_values('Price', ascending=False, inplace=True)
+
+max_for_price_variation.head(20)
+
+pd.set_option('display.max_rows', None)
+
+max_for_price_variation.value_counts()
+
+print(max_for_price_variation.head(20))
+
+```
+**Least Expensive Cars**
+```Python
+min_for_price_variation = pd.DataFrame(for_price_variation)
+min_for_price_variation.sort_values('Price', ascending=True, inplace=True)
+
+min_for_price_variation
+```
+### Fuel Type of Different Car Makes
+
+Here, I aim to find the relationship between fuel types of the different cars with their individual prices.
+
+```Python
+# Identify the different fuel types present in the dataset
+
+unique_fuel_type = naija_cars['Fuel Type'].unique()
+
+print(unique_fuel_type)
+
+naija_cars[
+    {
+        'Make',
+        'Model',
+        'Fuel Type'
+    }
+]
+
+naija_cars[
+    {
+        'Make',
+        'Model',
+        'Fuel Type'
+    }
+].head(10)
+```
+**Most Used Fuel Type**
+
+It shows that petrol is the most used fuel type in the dataset
+
+```Python
+Counter(naija_cars['Fuel Type'])
+
+# Convert to table format
+
+# create a Counter object of the fuel types
+fuel_counts = Counter(naija_cars['Fuel Type'])
+
+# convert the Counter object to a pandas DataFrame
+fuel_type = pd.DataFrame.from_dict(fuel_counts, orient='index', columns=['Count'])
+
+# sort the DataFrame by the count of each fuel type
+fuel_type = fuel_type.sort_values(by='Count', ascending=False)
+
+# reset the index to make the fuel types a column
+fuel_type = fuel_type.reset_index().rename(columns={'index': 'Fuel Type'})
+
+# display the resulting table
+print(fuel_type)
+
+# This is to filter for only cars that use "Petrol"
+
+fuel_type_petrol = naija_cars[naija_cars['Fuel Type'] == 'Petrol']
+
+# Verify
+fuel_type_petrol
+
+# Get a list of all car makes that use "Petrol
+
+unique_fuel_type_petrol_make = fuel_type_petrol['Make'].unique()
+
+print(unique_fuel_type_petrol_make)
+
+# This is to rearrange the list in an ascending order
+
+unique_fuel_type_petrol_make.sort()
+
+print(unique_fuel_type_petrol_make)
+
+# This is to get the number of each vehicle make and model that uses petrol
+
+count_petrol_make = fuel_type_petrol[
+    {
+        'Make', 
+        'Model'
+    }
+].value_counts()
+
+print(count_petrol_make.head(20))
+
+# This is to filter for only cars that use "Diesel"
+```Python
+fuel_type_diesel = naija_cars[naija_cars['Fuel Type'] == 'Diesel']
+
+# Verify
+fuel_type_diesel
+
+# Get a list of all car makes that use 'Diesel'
+
+unique_fuel_type_diesel_make = fuel_type_diesel['Make'].unique()
+
+print(unique_fuel_type_diesel_make)
+
+# This is to get the number of each vehicle make and model that uses diesel
+
+count_diesel_make = fuel_type_diesel[
+    {
+        'Make', 
+        'Model'
+    }
+].value_counts()
+
+print(count_diesel_make)
+
+# This is to filter for only cars that use "Hybrid"
+
+fuel_type_hybrid = naija_cars[naija_cars['Fuel Type'] == 'Hybrid']
+
+#Verify
+fuel_type_hybrid
+
+# Get a list of all car makes that use 'Hybrid'
+
+unique_fuel_type_hybrid_make = fuel_type_hybrid['Make'].unique()
+
+print(unique_fuel_type_hybrid_make)
+
+# This is to get the number of each vehicle make and model that uses hybrid
+
+count_hybrid_make = fuel_type_hybrid[
+    {
+        'Make', 
+        'Model'
+    }
+].value_counts()
+
+print(count_hybrid_make)
 
 
 
 ```
+
+
