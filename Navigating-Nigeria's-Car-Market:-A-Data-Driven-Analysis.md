@@ -645,8 +645,226 @@ count_hybrid_make = fuel_type_hybrid[
 
 print(count_hybrid_make)
 
+```
+### Gear Type
 
+**Ratio of the Different Gear Types**
+``` Python
+Gear_type = Counter(naija_cars['Gear Type'])
+
+print(Gear_type)
+
+Counter(naija_cars['Gear Type'])
+```
+**Vehicles that use Automatic, Manual and CVT**
+
+**Automatic Gear Type**
+
+```Python
+# Filter for only cars that use "Automatic" gear type
+
+gear_type_automatic = naija_cars[naija_cars['Gear Type'] == 'Automatic']
+
+print(gear_type_automatic)
+
+# Get the number of each vehicle make and model that uses automatic gear type
+
+count_automatic_gear_type = gear_type_automatic[
+    {
+        'Make',
+        'Model',
+        'Year of manufacture'
+    }
+].value_counts()
+
+print(count_automatic_gear_type.head(20))
+
+```
+**Manual Gear Type**
+
+```Python
+# Filter for only cars that use "Manual" gear type
+
+gear_type_manual = naija_cars[naija_cars['Gear Type'] == 'Manual']
+
+print(gear_type_manual)
+
+# Get the number of each vehicle make and model that uses manual gear type
+
+count_manual_gear_type = gear_type_manual[
+    {
+        'Make',
+        'Model',
+        'Year of manufacture'
+    }
+].value_counts()
+
+print(count_manual_gear_type)
+```
+
+**CVT Gear Type**
+```Python
+# Filter for only cars that use "CVT" gear type
+gear_type_CVT = naija_cars[naija_cars['Gear Type'] == 'CVT']
+
+print(gear_type_CVT)
+
+# Get the number of each vehicle make and model that uses CVT gear type
+count_CVT_gear_type = gear_type_CVT[
+    {
+        'Make',
+        'Model',
+        'Year of manufacture'
+    }
+].value_counts()
+
+print(count_CVT_gear_type)
+```
+
+### Most Popular Car Brands
+
+This analysis aims at revealing the most popular car brands in Nigeria based on the frequency of occurrence in the dataset.
+
+**Car Make**
+
+```Python
+for_most_popular_make = naija_cars[
+    {
+        'Make',
+        'Model'
+    }
+].value_counts()
+
+pd.set_option('display.max_rows', None)
+
+print(for_most_popular_make.sort_values( ascending = False, inplace=True))
+
+# This shows the 20 most popular car make based on the number of of individuals that own them
+
+for_most_popular_make.head(20)
+```
+
+**Car Model**
+```Python
+for_most_popular_model = naija_cars[
+    {
+        'Make',
+        'Model'
+    }
+].value_counts()
+
+# This shows the 20 most popular car models based on the number of of individuals that own them
+
+for_most_popular_model
+```
+
+### Least Popular Car Brands
+
+**Car Model and Make**
+```Python
+for_least_popular_make = naija_cars[
+    {
+        'Make',
+        'Model'
+    }
+].value_counts()
+
+print(for_least_popular_make.sort_values( ascending = True, inplace=True))
+
+# This shows the 20 least popular cars based on the number of individuals that own them
+
+for_least_popular_make.head(30)
 
 ```
 
+### Body Type Trends and Car Make
 
+This analysis shows the trends in car make and body type in Nigeria over time. 
+
+It can reveal which car brands and body types are becoming more popular and which are losing their popularity.
+
+```Python
+unique_car_body_type = naija_cars['Car'].unique()
+
+print(unique_car_body_type)
+
+# Number of vehicles present in each category of car body type
+naija_cars['Car'].value_counts()
+
+```
+### Car Condition
+
+```Python
+# Create a statement to provide the unique values in the "Condition Column"
+
+unique_car_condition = naija_cars['Condition'].unique()
+
+print(unique_car_condition)
+
+# Get the number of vehicles present in each car condition
+naija_cars['Condition'].value_counts()
+```
+
+**Nigerian Used Cars**
+```Python
+condition_nigerian_used = naija_cars[naija_cars['Condition'] == 'Nigerian Used']
+
+print(condition_nigerian_used)
+
+nigerian_used = condition_nigerian_used[
+    {
+        'Make',
+        'Model'
+    }
+].value_counts()
+
+# To display all rows
+pd.set_option('display.max_rows', None)
+
+print(nigerian_used)
+
+#nigerian_used_df = nigerian_used.to_frame()
+#print(nigerian_used_df.head(len(nigerian_used_df)))
+```
+
+**Foreign Used Cars**
+```Python
+condition_foreign_used = naija_cars[naija_cars['Condition'] == 'Foreign Used']
+
+print(condition_foreign_used)
+
+foreign_used = condition_foreign_used[
+    {
+        'Make',
+        'Model',
+        'Year of manufacture',
+    }
+].value_counts()
+
+pd.set_option('display.max_rows', None)
+
+print(foreign_used)
+```
+
+**Brand New Cars**
+```Python
+condition_brand_new = naija_cars[naija_cars['Condition'] == 'Brand New']
+
+condition_brand_new[
+    {
+        'Make',
+        'Model',
+        'Year of manufacture',
+        'Registered city'
+    }
+]
+```
+### Registered Cities
+
+This insight is basically providing geographical insights on the number of cars registered in each city.
+
+```Python
+naija_cars['Registered city'].value_counts()
+```
+
+# Phase 5: Share (Complete Report)
